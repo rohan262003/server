@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Details</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #f0f4f7, #d9e4ec);
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-top: 40px;
+            font-size: 2.5em;
+        }
+
+        .company-container {
+            max-width: 800px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 20px 0;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 15px;
+        }
+
+        ul:last-child {
+            border-bottom: none;
+        }
+
+        li {
+            margin: 8px 0;
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        strong {
+            color: #1a73e8;
+        }
+
+        @media (max-width: 600px) {
+            .company-container {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>COMPANY DETAILS</h1>
+
+    <div class="company-container">
+        {% for company in companies %}
+            <ul>
+                <li>Company: <strong>{{ company.Name }}</strong></li>
+                <li>CEO: <strong>{{ company.CEO }}</strong></li>
+                <li>Location: <strong>{{ company.Location }}</strong></li>
+            </ul>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

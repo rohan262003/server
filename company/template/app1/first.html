@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Details</title>
+    <style>
+        /* General Body Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f3f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Heading Styling */
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 40px;
+            font-size: 2.5em;
+        }
+
+        /* Container for Company List */
+        .company-list {
+            max-width: 700px;
+            margin: 40px auto;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Each List Item */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            margin: 15px 0;
+        }
+
+        /* Link Styling */
+        a {
+            text-decoration: none;
+            color: #1a73e8;
+            font-weight: 600;
+            font-size: 1.2em;
+            display: block;
+            padding: 15px 20px;
+            background-color: #f0f4ff;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            background-color: #dbe9ff;
+            color: #0b51b4;
+            transform: translateX(5px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .company-list {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            a {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Company Details</h1>
+
+    <div class="company-list">
+        {% for company in companies %}
+            <ul>
+                <li>
+                    <a href="/{{ company.id }}">{{ company.Name }}</a>
+                </li>
+            </ul>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

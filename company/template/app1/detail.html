@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Profile</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 30px 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        .company-detail {
+            margin-bottom: 20px;
+        }
+
+        .company-detail p {
+            font-size: 1.1em;
+            margin: 10px 0;
+            color: #333;
+        }
+
+        .company-detail strong {
+            color: #1a73e8;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .actions a {
+            text-decoration: none;
+            background-color: #1a73e8;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .actions a:hover {
+            background-color: #155ab6;
+        }
+
+        .delete-btn {
+            background-color: #e53935;
+        }
+
+        .delete-btn:hover {
+            background-color: #c62828;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .actions a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Company Profile</h1>
+
+        <div class="company-detail">
+            <p>Company: <strong>{{ companies.Name }}</strong></p>
+            <p>CEO: <strong>{{ companies.CEO }}</strong></p>
+            <p>Location: <strong>{{ companies.Location }}</strong></p>
+        </div>
+
+        <div class="actions">
+            <a href="/update/{{ companies.id }}">Update</a>
+            <a href="/delete/{{ companies.id }}" class="delete-btn">Delete</a>
+        </div>
+    </div>
+
+</body>
+</html>
